@@ -20,9 +20,6 @@ async function StudentsContent() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) {
-    redirect("/login");
-  }
   const { data: students, error } = await supabase
     .from("Registration")
     .select("id, fullName, age, class, email, created_at")
