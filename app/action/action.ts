@@ -1,54 +1,53 @@
+
 "use server";
 
 import { createClient } from "@/app/lib/supabase/server";
 import { redirect } from "next/navigation";
 
-export const formhandler = async (formData: FormData) => {
-  console.log("FORM SUBMITTED!");
-
+export async function formhandler(formData: FormData) {
   const supabase = await createClient();
-  const fullname = formData.get("fullName");
-  const age = formData.get("age");
-  const className = formData.get("class");
-  const dateofbirth = formData.get("dateOfBirth");
-  const hobbies = formData.get("hobbies");
-  const mothername = formData.get("mothersName");
-  const fathername = formData.get("fathersName");
-  const phone = formData.get("phone");
-  const email = formData.get("email");
 
-  console.log("FORM DATA:", {
-    fullname,
-    age,
-    className,
-    dateofbirth,
-    hobbies,
-    mothername,
-    fathername,
-    phone,
-    email,
-  });
+  const fullName = String(formData.get("fullName") ?? "").trim();
+  const age = Number(formData.get("age"));
+  const className = String(formData.get("class") ?? "");
+  const dateOfBirth = String(formData.get("dateOfBirth") ?? "");
+  const hobbies = String(formData.get("hobbies") ?? "").trim();
+  const mothersName = String(formData.get("mothersName") ?? "").trim();
+  const fathersName = String(formData.get("fathersName") ?? "").trim();
+  const phone = String(formData.get("phone") ?? "").trim();
+  const email = String(formData.get("email") ?? "").trim();
 
- const { error } = await supabase
-  .from("Registration")
-  .insert({
-    fullName: fullname,
-    age: Number(age),
-    class: className,
-    dateOfBirth: dateofbirth,
-    hobbies: hobbies,
-    mothersName: mothername,
-    fathersName: fathername,
-    phone: phone,
-    email: email,
-  });
+  if (
+    !fullName ||
+    !Number.isInteger(age) ||
+    age < 1 ||
+    !className ||
+    !dateOfBirth ||
+    !mothersName ||
+    !fathersName ||
+    !phone
+  ) {
+    throw new Error("Please fill in all required fields correctly.");
+  }
 
-// if (error) {
-//   console.log("SUPABASE ERROR:", error);
-//   throw new Error(error.message);
-// }
+  const { error } = await supabase
+    .from("Registration")
+    .insert({
+      fullName,
+      age,
+      class: className,
+      dateOfBirth,
+      hobbies,
+      mothersName,
+      fathersName,
+      phone,
+      email,
+    });
 
-console.log("STUDENT REGISTERED SUCCESSFULLY!");
+  if (error) {
+    console.error("SUPABASE REGISTRATION ERROR:", error.message);
+    throw new Error("Registration failed. Please try again.");
+  }
 
-redirect("/Students");
-};
+  redirect("/Students");
+}
