@@ -1,11 +1,8 @@
- 
+
 import { createClient } from "@/app/lib/supabase/server";
-import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Suspense } from "react";
 
-
-// export const dynamic = "force-dynamic";
 export default function StudentsPage() {
   return (
     <Suspense fallback={<p className="p-8">Loading students...</p>}>
@@ -16,14 +13,11 @@ export default function StudentsPage() {
 
 async function StudentsContent() {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
 
   const { data: students, error } = await supabase
     .from("Registration")
-    .select("id, fullName, age, class, email, created_at")
-    .order("created_at", { ascending: false });
+    .select("id, class")
+    .order("id", { ascending: false });
 
   if (error) {
     return (
@@ -38,8 +32,8 @@ async function StudentsContent() {
 
   return (
     <main className="min-h-screen bg-gray-100 p-6 md:p-10">
-
       <div className="max-w-6xl mx-auto">
+
         <div className="flex flex-col md:flex-row justify-between gap-4 mb-8">
           <div>
             <h1 className="text-3xl font-bold text-gray-800">
@@ -53,11 +47,12 @@ async function StudentsContent() {
 
           <Link
             href="/"
-            className="bg-blue-700 text-white px-5 py-1 rounded-lg hover:bg-blue-800 text-center font-semibold transition"
+            className="bg-blue-700 text-white px-5 py-2 rounded-lg hover:bg-blue-800 text-center font-semibold"
           >
             Register New Student
           </Link>
         </div>
+
         <div className="bg-white rounded-xl shadow p-6 mb-8">
           <p className="text-gray-500">Total Registered Students</p>
 
@@ -65,56 +60,43 @@ async function StudentsContent() {
             {students?.length || 0}
           </h2>
         </div>
-        <div className="bg-white rounded-xl shadow overflow-x-auto">
 
+        <div className="bg-white rounded-xl shadow overflow-x-auto">
           <table className="w-full text-left">
 
             <thead className="bg-blue-900 text-white">
               <tr>
-                <th className="p-4">Full Name</th>
-                <th className="p-4">Age</th>
+                <th className="p-4">Registration ID</th>
                 <th className="p-4">Class</th>
-                <th className="p-4">Email</th>
                 <th className="p-4">Action</th>
               </tr>
             </thead>
 
             <tbody>
               {students && students.length > 0 ? (
-                students.map((Students) => (
+                students.map((student) => (
                   <tr
-                    key={Students.id}
+                    key={student.id}
                     className="border-b hover:bg-gray-50"
                   >
                     <td className="p-4 font-medium text-gray-800">
-                      {Students.fullName}
+                      {student.id}
                     </td>
 
                     <td className="p-4 text-gray-600">
-                      {Students.age}
+                      {student.class}
                     </td>
 
-                    <td className="p-4 text-gray-600">
-                      {Students.class}
+                    <td className="p-4 text-blue-700 font-semibold hover:underline">
+                      <Link href={`/Students/${student.id}`}>
+                        View Details
+                      </Link>
                     </td>
-
-                    <td className="p-4 text-gray-600">
-                      {Students.email}
-                    </td>
-
-                   <td className="p-4 text-blue-700 font-semibold hover:underline">
-         <Link href={`/Students/${Students.id}`}>
-              View Details
-                 </Link>
-</td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td
-                    colSpan={5}
-                    className="p-8 text-center text-gray-500"
-                  >
+                  <td colSpan={3} className="p-8 text-center text-gray-500">
                     No students have registered yet.
                   </td>
                 </tr>
@@ -123,7 +105,6 @@ async function StudentsContent() {
 
           </table>
         </div>
-
       </div>
     </main>
   );
