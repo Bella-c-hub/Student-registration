@@ -1,4 +1,4 @@
-
+import { redirect } from "next/navigation";
 import { createClient } from "@/app/lib/supabase/server";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -13,6 +13,14 @@ export default function StudentsPage() {
 
 async function StudentsContent() {
   const supabase = await createClient();
+
+const {
+  data: { user },
+} = await supabase.auth.getUser();
+
+if (!user) {
+  redirect("/login");
+}
 
   const { data: students, error } = await supabase
     .from("Registration")
