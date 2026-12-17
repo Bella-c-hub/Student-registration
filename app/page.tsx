@@ -87,7 +87,6 @@ export default function Register() {
         </button>
 
       </form>
-      return router.push("/Students");
     </div>
   
   );
