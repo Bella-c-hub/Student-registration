@@ -10,6 +10,7 @@ interface PageProps {
   }>;
 }
 export default function StudentDetails({ params }: PageProps) {
+
   return (
     <Suspense fallback={<p className="p-8">Loading student details...</p>}>
       <StudentDetailsContent params={params} />
@@ -18,7 +19,9 @@ export default function StudentDetails({ params }: PageProps) {
 }
 
 async function StudentDetailsContent({ params }: PageProps) {
+  
   const { id } = await params;
+  
 console.log("Student ID:", id);
 console.log("Converted ID:", Number(id));
 
@@ -27,7 +30,10 @@ console.log("Converted ID:", Number(id));
   const {
     data: { user },
   } = await supabase.auth.getUser();
-
+  
+if (!user) {
+  redirect("/login");
+}
   const { data: student, error } = await supabase
     .from("Registration")
     .select("*")
