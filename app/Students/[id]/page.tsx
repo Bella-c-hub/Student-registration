@@ -1,6 +1,6 @@
 
 import { createClient } from "@/app/lib/supabase/server";
-import { notFound } from "next/navigation";
+import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -9,7 +9,6 @@ interface PageProps {
     id: string;
   }>;
 }
-
 export default function StudentDetails({ params }: PageProps) {
   return (
     <Suspense fallback={<p className="p-8">Loading student details...</p>}>
@@ -20,39 +19,40 @@ export default function StudentDetails({ params }: PageProps) {
 
 async function StudentDetailsContent({ params }: PageProps) {
   const { id } = await params;
-
-  if (!/^\d+$/.test(id)) {
-    notFound();
-  }
+console.log("Student ID:", id);
+console.log("Converted ID:", Number(id));
 
   const supabase = await createClient();
 
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
   const { data: student, error } = await supabase
     .from("Registration")
-    .select("id, class")
-    .eq("id", id)
-    .maybeSingle();
+    .select("*")
+    .eq("id", Number(id))
+    .single();
 
   if (error) {
-    return (
-      <div className="p-10">
-        <h1 className="text-red-600 text-2xl">
-          Error loading student
-        </h1>
-        <p>{error.message}</p>
-      </div>
-    );
-  }
+  return (
+    <div className="p-10">
+      <h1 className="text-red-600 text-2xl">
+        Error loading student
+      </h1>
+      <p>{error.message}</p>
+    </div>
+  );
+}
 
-  if (!student) {
-    notFound();
-  }
+if (!student) {
+  notFound();
+}
 
   return (
     <main className="min-h-screen bg-gray-100 p-6 md:p-10">
 
       <div className="max-w-4xl mx-auto">
-
         <Link
           href="/Students"
           className="text-blue-700 font-semibold hover:underline"
@@ -66,7 +66,7 @@ async function StudentDetailsContent({ params }: PageProps) {
           </h1>
 
           <p className="text-gray-500 mt-2">
-            Student registration information.
+            Complete student registration information.
           </p>
         </div>
 
@@ -74,7 +74,7 @@ async function StudentDetailsContent({ params }: PageProps) {
 
           <div className="border-b pb-5 mb-6">
             <h2 className="text-2xl font-bold text-blue-900">
-              Student #{student.id}
+              {student.fullName}
             </h2>
 
             <p className="text-gray-500 mt-1">
@@ -83,15 +83,22 @@ async function StudentDetailsContent({ params }: PageProps) {
           </div>
 
           <h3 className="text-lg font-bold text-gray-800 mb-4">
-            Registration Information
+            Personal Information
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
             <div>
-              <p className="text-gray-500 text-sm">Registration ID</p>
+              <p className="text-gray-500 text-sm">Full Name</p>
               <p className="font-semibold text-gray-800">
-                {student.id}
+                {student.fullName}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-gray-500 text-sm">Age</p>
+              <p className="font-semibold text-gray-800">
+                {student.age}
               </p>
             </div>
 
@@ -102,9 +109,62 @@ async function StudentDetailsContent({ params }: PageProps) {
               </p>
             </div>
 
+            <div>
+              <p className="text-gray-500 text-sm">Date of Birth</p>
+              <p className="font-semibold text-gray-800">
+                {student.dateOfBirth}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-gray-500 text-sm">Hobbies</p>
+              <p className="font-semibold text-gray-800">
+                {student.hobbies}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-gray-500 text-sm">Email</p>
+              <p className="font-semibold text-gray-800">
+                {student.email}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-gray-500 text-sm">Phone Number</p>
+              <p className="font-semibold text-gray-800">
+                {student.phone}
+              </p>
+            </div>
+
+          </div>
+
+          <hr className="my-8" />
+
+          <h3 className="text-lg font-bold text-gray-800 mb-4">
+            Parent / Guardian Information
+          </h3>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <div>
+              <p className="text-gray-500 text-sm">Mother's Name</p>
+              <p className="font-semibold text-gray-800">
+                {student.mothersName}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-gray-500 text-sm">Father's Name</p>
+              <p className="font-semibold text-gray-800">
+                {student.fathersName}
+              </p>
+            </div>
+
           </div>
 
         </div>
+
       </div>
     </main>
   );
