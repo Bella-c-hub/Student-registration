@@ -2,14 +2,22 @@
 import { createClient } from "@/app/lib/supabase/server";
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
+import { Suspense } from "react";
 
 interface PageProps {
   params: Promise<{
     id: string;
   }>;
 }
+export default function StudentDetails({ params }: PageProps) {
+  return (
+    <Suspense fallback={<p className="p-8">Loading student details...</p>}>
+      <StudentDetailsContent params={params} />
+    </Suspense>
+  );
+}
 
-export default async function StudentDetails({ params }: PageProps) {
+async function StudentDetailsContent({ params }: PageProps) {
   const { id } = await params;
 console.log("Student ID:", id);
 console.log("Converted ID:", Number(id));
