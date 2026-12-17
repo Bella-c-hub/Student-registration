@@ -2,9 +2,7 @@
 import { createClient } from "@/app/lib/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { Suspense } from 'react';
 
-export const dynamic = "force-dynamic";
 export default async function StudentsPage() {
   const supabase = await createClient();
   const {
