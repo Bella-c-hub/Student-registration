@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { createClient } from "@/app/lib/supabase/server";
 import Link from "next/link";
@@ -12,6 +13,7 @@ export default function StudentsPage() {
 }
 
 async function StudentsContent() {
+    await connection();
   const supabase = await createClient();
 
 const {
