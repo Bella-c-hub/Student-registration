@@ -1,4 +1,4 @@
-
+import { connection } from "next/server";
 import { createClient } from "@/app/lib/supabase/server";
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
@@ -26,7 +26,9 @@ async function StudentDetailsContent({ params }: PageProps) {
     notFound();
   }
 
-  const supabase = await createClient();
+await connection();
+
+const supabase = await createClient();
 
   const {
     data: { user },
@@ -202,9 +204,11 @@ async function StudentDetailsContent({ params }: PageProps) {
             <form
               action={deleteStudent}
               className="flex-1"
+              onSubmit={undefined}
             >
               <button
                 type="submit"
+                onClick={undefined}
                 className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-lg transition"
               >
                 Delete Student
