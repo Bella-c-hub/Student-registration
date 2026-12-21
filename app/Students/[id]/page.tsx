@@ -9,8 +9,8 @@ interface PageProps {
     id: string;
   }>;
 }
-export default function StudentDetails({ params }: PageProps) {
 
+export default function StudentDetails({ params }: PageProps) {
   return (
     <Suspense fallback={<p className="p-8">Loading student details...</p>}>
       <StudentDetailsContent params={params} />
@@ -19,46 +19,63 @@ export default function StudentDetails({ params }: PageProps) {
 }
 
 async function StudentDetailsContent({ params }: PageProps) {
-  
   const { id } = await params;
-  
-console.log("Student ID:", id);
-console.log("Converted ID:", Number(id));
+  const studentId = Number(id);
+
+  if (!Number.isInteger(studentId) || studentId <= 0) {
+    notFound();
+  }
 
   const supabase = await createClient();
 
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  
-if (!user) {
-  redirect("/login");
-}
+
+  if (!user) {
+    redirect("/login");
+  }
+
   const { data: student, error } = await supabase
     .from("Registration")
     .select("*")
-    .eq("id", Number(id))
+    .eq("id", studentId)
     .single();
 
-  if (error) {
-  return (
-    <div className="p-10">
-      <h1 className="text-red-600 text-2xl">
-        Error loading student
-      </h1>
-      <p>{error.message}</p>
-    </div>
-  );
-}
+  if (error || !student) {
+    notFound();
+  }
 
-if (!student) {
-  notFound();
-}
+  // DELETE STUDENT
+  async function deleteStudent() {
+    "use server";
+
+    const supabase = await createClient();
+
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      redirect("/login");
+    }
+
+    const { error } = await supabase
+      .from("Registration")
+      .delete()
+      .eq("id", studentId);
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    redirect("/Students");
+  }
 
   return (
     <main className="min-h-screen bg-gray-100 p-6 md:p-10">
-
       <div className="max-w-4xl mx-auto">
+
         <Link
           href="/Students"
           className="text-blue-700 font-semibold hover:underline"
@@ -169,8 +186,34 @@ if (!student) {
 
           </div>
 
-        </div>
+          <hr className="my-8" />
 
+          {/* UPDATE AND DELETE BUTTONS */}
+
+          <div className="flex flex-col sm:flex-row gap-4">
+
+            <Link
+              href={`/Students/${student.id}/edit`}
+              className="flex-1 text-center bg-blue-700 hover:bg-blue-800 text-white font-semibold py-3 px-6 rounded-lg transition"
+            >
+              Update Student
+            </Link>
+
+            <form
+              action={deleteStudent}
+              className="flex-1"
+            >
+              <button
+                type="submit"
+                className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-lg transition"
+              >
+                Delete Student
+              </button>
+            </form>
+
+          </div>
+
+        </div>
       </div>
     </main>
   );
