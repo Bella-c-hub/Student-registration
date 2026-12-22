@@ -95,6 +95,7 @@ async function EditStudentContent({ params }: PageProps) {
     redirect(`/Students/${studentId}`);
   }
 
+  
   return (
     <main className="min-h-screen bg-gray-100 p-6 md:p-10">
       <div className="max-w-3xl mx-auto">
@@ -122,7 +123,7 @@ async function EditStudentContent({ params }: PageProps) {
         >
 
           <div>
-            <label className="block font-semibold mb-2">
+            <label className="block font-semibold mb-2 text-blue-700">
               Full Name
             </label>
             <input
@@ -134,7 +135,7 @@ async function EditStudentContent({ params }: PageProps) {
           </div>
 
           <div>
-            <label className="block font-semibold mb-2">
+            <label className="block font-semibold mb-2 text-blue-700">
               Age
             </label>
             <input
@@ -147,7 +148,7 @@ async function EditStudentContent({ params }: PageProps) {
           </div>
 
           <div>
-            <label className="block font-semibold mb-2">
+            <label className="block font-semibold mb-2 text-blue-700">
               Class
             </label>
             <select
@@ -167,7 +168,7 @@ async function EditStudentContent({ params }: PageProps) {
           </div>
 
           <div>
-            <label className="block font-semibold mb-2">
+            <label className="block font-semibold mb-2 text-blue-700">
               Date of Birth
             </label>
             <input
@@ -180,7 +181,7 @@ async function EditStudentContent({ params }: PageProps) {
           </div>
 
           <div>
-            <label className="block font-semibold mb-2">
+            <label className="block font-semibold mb-2 text-blue-700">
               Hobbies
             </label>
             <input
@@ -191,7 +192,7 @@ async function EditStudentContent({ params }: PageProps) {
           </div>
 
           <div>
-            <label className="block font-semibold mb-2">
+            <label className="block font-semibold mb-2 text-blue-700">
               Mother's Name
             </label>
             <input
@@ -202,7 +203,7 @@ async function EditStudentContent({ params }: PageProps) {
           </div>
 
           <div>
-            <label className="block font-semibold mb-2">
+            <label className="block font-semibold mb-2 text-blue-700">
               Father's Name
             </label>
             <input
@@ -213,7 +214,7 @@ async function EditStudentContent({ params }: PageProps) {
           </div>
 
           <div>
-            <label className="block font-semibold mb-2">
+            <label className="block font-semibold mb-2 text-blue-700">
               Phone Number
             </label>
             <input
@@ -224,7 +225,7 @@ async function EditStudentContent({ params }: PageProps) {
           </div>
 
           <div>
-            <label className="block font-semibold mb-2">
+            <label className="block font-semibold mb-2 text-blue-700">
               Email
             </label>
             <input
@@ -245,5 +246,12 @@ async function EditStudentContent({ params }: PageProps) {
         </form>
       </div>
     </main>
+  );
+}
+export default function EditStudent({ params }: PageProps) {
+  return (
+    <Suspense fallback={<p>Loading student details...</p>}>
+      <EditStudentContent params={params} />
+    </Suspense>
   );
 }
