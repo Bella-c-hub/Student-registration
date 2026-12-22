@@ -130,7 +130,7 @@ async function EditStudentContent({ params }: PageProps) {
               name="fullName"
               defaultValue={student.fullName || ""}
               required
-              className="w-full border rounded-lg p-3"
+              className="w-full border rounded-lg p-3 text-blue-500"
             />
           </div>
 
@@ -143,7 +143,7 @@ async function EditStudentContent({ params }: PageProps) {
               type="number"
               defaultValue={student.age || ""}
               required
-              className="w-full border rounded-lg p-3"
+              className="w-full border rounded-lg p-3 text-blue-500"
             />
           </div>
 
@@ -155,7 +155,7 @@ async function EditStudentContent({ params }: PageProps) {
               name="class"
               defaultValue={student.class || ""}
               required
-              className="w-full border rounded-lg p-3"
+              className="w-full border rounded-lg p-3 text-blue-500"
             >
               <option value="">Select Class</option>
               <option value="JSS1">JSS1</option>
@@ -176,7 +176,7 @@ async function EditStudentContent({ params }: PageProps) {
               type="date"
               defaultValue={student.dateOfBirth || ""}
               required
-              className="w-full border rounded-lg p-3"
+              className="w-full border rounded-lg p-3 text-blue-500"
             />
           </div>
 
@@ -187,7 +187,7 @@ async function EditStudentContent({ params }: PageProps) {
             <input
               name="hobbies"
               defaultValue={student.hobbies || ""}
-              className="w-full border rounded-lg p-3"
+              className="w-full border rounded-lg p-3 text-blue-500"
             />
           </div>
 
@@ -198,7 +198,7 @@ async function EditStudentContent({ params }: PageProps) {
             <input
               name="mothersName"
               defaultValue={student.mothersName || ""}
-              className="w-full border rounded-lg p-3"
+              className="w-full border rounded-lg p-3 text-blue-500"
             />
           </div>
 
@@ -209,7 +209,7 @@ async function EditStudentContent({ params }: PageProps) {
             <input
               name="fathersName"
               defaultValue={student.fathersName || ""}
-              className="w-full border rounded-lg p-3"
+              className="w-full border rounded-lg p-3 text-blue-500"
             />
           </div>
 
@@ -220,7 +220,7 @@ async function EditStudentContent({ params }: PageProps) {
             <input
               name="phone"
               defaultValue={student.phone || ""}
-              className="w-full border rounded-lg p-3"
+              className="w-full border rounded-lg p-3 text-blue-500"
             />
           </div>
 
@@ -232,7 +232,7 @@ async function EditStudentContent({ params }: PageProps) {
               name="email"
               type="email"
               defaultValue={student.email || ""}
-              className="w-full border rounded-lg p-3"
+              className="w-full border rounded-lg p-3 text-blue-500"
             />
           </div>
 
