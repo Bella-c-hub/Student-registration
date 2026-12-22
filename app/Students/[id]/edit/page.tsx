@@ -1,4 +1,4 @@
-
+import { Suspense } from "react";
 import { createClient } from "@/app/lib/supabase/server";
 import { redirect, notFound } from "next/navigation";
 import { connection } from "next/server";
