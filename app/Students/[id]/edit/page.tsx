@@ -10,7 +10,7 @@ interface PageProps {
   }>;
 }
 
-export default async function EditStudent({ params }: PageProps) {
+async function EditStudentContent({ params }: PageProps) {
   await connection();
 
   const { id } = await params;
